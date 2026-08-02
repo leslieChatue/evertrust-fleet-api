@@ -1,0 +1,14 @@
+package com.evertrust.fleet_api.exception;
+
+public enum ErrorType {
+    CAR_NOT_FOUND,
+    CAR_ALREADY_EXISTS,
+    CAR_ALREADY_USED,
+    GARAGE_NOT_FOUND,
+    GARAGE_ALREADY_EXISTS,
+    GARAGE_FULL,
+    INVALID_TOKEN,
+    TOKEN_EXPIRED,
+    VALIDATION_ERROR,
+    INTERNAL_SERVER_ERROR
+}
