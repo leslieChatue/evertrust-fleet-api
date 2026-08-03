@@ -33,6 +33,8 @@ Mockito
 
 config
 
+filter
+
 controller
 
 service
@@ -138,6 +140,7 @@ Example:
 "title":"",
 "status":404,
 "detail":"Car not found"
+"instance" "http://localhost:9000/tokens/xxx"
 }
 
 
