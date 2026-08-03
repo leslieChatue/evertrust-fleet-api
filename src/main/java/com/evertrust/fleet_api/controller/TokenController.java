@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.evertrust.fleet_api.dto.response.TokenResponse;
+import com.evertrust.fleet_api.exception.ErrorResponse;
 import com.evertrust.fleet_api.service.TokenService;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -33,8 +34,8 @@ public class TokenController {
 	@Operation(summary = "Create a token", description = "Generates a new authentication token")
 	@ApiResponses({
 		@ApiResponse(responseCode = "201", description = "Token successfully created", content = @Content(mediaType = "application/json", schema = @Schema(implementation = TokenResponse.class))),
-		@ApiResponse(responseCode = "409", description = "Token Already exists"),
-		@ApiResponse(responseCode = "500", description = "Internal error") })
+		@ApiResponse(responseCode = "409", description = "Token Already exists", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))),
+		@ApiResponse(responseCode = "500", description = "Internal error", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))) })
 	public ResponseEntity<TokenResponse> createToken() {
 
 		TokenResponse response = tokenService.createToken();
@@ -46,10 +47,10 @@ public class TokenController {
 	@Operation(summary = "Check token validity", description = "Returns the expiration date of the token if it is still valid.")
 	@ApiResponses({
 		@ApiResponse(responseCode = "200", description = "Token successfully created", content = @Content(mediaType = "application/json", schema = @Schema(implementation = TokenResponse.class))),
-		@ApiResponse(responseCode = "404", description = "Token not found"),
-		@ApiResponse(responseCode = "403", description = "Token expired"),
-		@ApiResponse(responseCode = "409", description = "Token invalid"),
-		@ApiResponse(responseCode = "500", description = "Internal error") })
+		@ApiResponse(responseCode = "404", description = "Token not found", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))),
+		@ApiResponse(responseCode = "403", description = "Token expired", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))),
+		@ApiResponse(responseCode = "409", description = "Token invalid", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))),
+		@ApiResponse(responseCode = "500", description = "Internal error", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))) })
 	public ResponseEntity<TokenResponse> checkToken( @PathVariable String token) {
 
 		TokenResponse response = tokenService.checkToken(token);
@@ -61,10 +62,10 @@ public class TokenController {
 	@Operation(summary = "Delete a token", description = "Deletes the given token. Once deleted, the token can no longer be used for authentication.")
 	@ApiResponses({
 		@ApiResponse(responseCode = "204", description = "Token successfully deleted"),
-		@ApiResponse(responseCode = "404", description = "Token not found"),
-		@ApiResponse(responseCode = "403", description = "Token expired"),
-		@ApiResponse(responseCode = "409", description = "Token invalid"),
-		@ApiResponse(responseCode = "500", description = "Internal error") })
+		@ApiResponse(responseCode = "404", description = "Token not found", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))),
+		@ApiResponse(responseCode = "403", description = "Token expired", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))),
+		@ApiResponse(responseCode = "409", description = "Token invalid", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))),
+		@ApiResponse(responseCode = "500", description = "Internal error", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))) })
 	public ResponseEntity<Void> deleteToken(@PathVariable String token) {
 
 		tokenService.deleteTokenBy(token);

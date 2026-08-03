@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.evertrust.fleet_api.dto.request.CreateGarageRequest;
 import com.evertrust.fleet_api.dto.request.UpdateGarageRequest;
 import com.evertrust.fleet_api.dto.response.GarageResponse;
+import com.evertrust.fleet_api.exception.ErrorResponse;
 import com.evertrust.fleet_api.service.GarageService;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -42,9 +43,9 @@ public class GarageController {
 			, requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(required = true, content = @Content(mediaType = "application/json", schema = @Schema(implementation = CreateGarageRequest.class))))
 	@ApiResponses({
 			@ApiResponse(responseCode = "201", description = "Garage successfully created.", content = @Content(schema = @Schema(implementation = GarageResponse.class))),
-			@ApiResponse(responseCode = "404", description = "Referenced car not found"),
-			@ApiResponse(responseCode = "409", description = "Garage already exists or capacity exceeded"),
-			@ApiResponse(responseCode = "500", description = "Internal error") })
+			@ApiResponse(responseCode = "404", description = "Referenced car not found", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))),
+			@ApiResponse(responseCode = "409", description = "Garage already exists or capacity exceeded", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))),
+			@ApiResponse(responseCode = "500", description = "Internal error", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))) })
 	public ResponseEntity<GarageResponse> createGarage(@Valid @RequestBody CreateGarageRequest request) {
 
 		return ResponseEntity.status(HttpStatus.CREATED).body(garageService.createGarage(request));
@@ -54,7 +55,7 @@ public class GarageController {
 	@Operation(summary = "List all registered garages", description = "Returns the list of all registered garages.")
 	@ApiResponses({
 			@ApiResponse(responseCode = "200", description = "List of garages", content = @Content(schema = @Schema(implementation = GarageResponse.class))),
-			@ApiResponse(responseCode = "500", description = "Internal error") })
+			@ApiResponse(responseCode = "500", description = "Internal error", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))) })
 	public ResponseEntity<List<GarageResponse>> listGarages() {
 
 		return ResponseEntity.ok(garageService.getAllGarages());
@@ -64,8 +65,8 @@ public class GarageController {
 	@Operation(summary = "Get a garage by name", description = "Returns a single garage identified by its name.")
 	@ApiResponses({
 			@ApiResponse(responseCode = "200", description = "Garage found", content = @Content(schema = @Schema(implementation = GarageResponse.class))),
-			@ApiResponse(responseCode = "404", description = "Garage not found"),
-			@ApiResponse(responseCode = "500", description = "Internal error") })
+			@ApiResponse(responseCode = "404", description = "Garage not found", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))),
+			@ApiResponse(responseCode = "500", description = "Internal error", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))) })
 	public ResponseEntity<GarageResponse> getGarage(@PathVariable String name) {
 
 		return ResponseEntity.ok(garageService.getGarageByName(name));
@@ -77,9 +78,9 @@ public class GarageController {
 	@ApiResponses({
 
 			@ApiResponse(responseCode = "200", description = "Garage successfully updated", content = @Content(schema = @Schema(implementation = GarageResponse.class))),
-			@ApiResponse(responseCode = "404", description = "Garage or referenced car not found"),
-			@ApiResponse(responseCode = "409", description = "Garage capacity exceeded"),
-			@ApiResponse(responseCode = "500", description = "Internal error") })
+			@ApiResponse(responseCode = "404", description = "Garage or referenced car not found", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))),
+			@ApiResponse(responseCode = "409", description = "Garage capacity exceeded", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))),
+			@ApiResponse(responseCode = "500", description = "Internal error", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))) })
 	public ResponseEntity<GarageResponse> updateGarage(@PathVariable String name,
 			@Valid @RequestBody UpdateGarageRequest request) {
 
@@ -90,8 +91,8 @@ public class GarageController {
 	@Operation(summary = "Delete a garage", description = "Deletes a garage identified by its name.")
 	@ApiResponses({
 			@ApiResponse(responseCode = "204", description = "Garage successfully deleted"),
-			@ApiResponse(responseCode = "404", description = "Garage not found"),
-			@ApiResponse(responseCode = "500", description = "Internal error") })
+			@ApiResponse(responseCode = "404", description = "Garage not found", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))),
+			@ApiResponse(responseCode = "500", description = "Internal error", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))) })
 	public ResponseEntity<Void> deleteGarage(@PathVariable String name) {
 
 		garageService.deleteGarageByName(name);
